@@ -1,0 +1,1907 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080611">
+
+<title>For Sahil 🎂</title>
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #080611;
+    color: white;
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   BACKGROUND
+========================================================= */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(139, 92, 246, 0.20),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 85% 30%,
+            rgba(236, 72, 153, 0.14),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 50% 90%,
+            rgba(59, 130, 246, 0.13),
+            transparent 35%
+        ),
+
+        linear-gradient(
+            135deg,
+            #07050d,
+            #11091d,
+            #080f20,
+            #11091d,
+            #07050d
+        );
+
+    background-size: 200% 200%;
+
+    animation:
+        backgroundMove 20s ease-in-out infinite;
+}
+
+
+.background::before,
+.background::after {
+    content: "";
+    position: absolute;
+
+    border-radius: 50%;
+
+    filter: blur(100px);
+
+    pointer-events: none;
+}
+
+
+.background::before {
+    width: 420px;
+    height: 420px;
+
+    left: -120px;
+    top: 15%;
+
+    background:
+        rgba(124, 58, 237, 0.25);
+
+    animation:
+        glowOne 13s ease-in-out infinite;
+}
+
+
+.background::after {
+    width: 500px;
+    height: 500px;
+
+    right: -180px;
+    bottom: 5%;
+
+    background:
+        rgba(236, 72, 153, 0.18);
+
+    animation:
+        glowTwo 16s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   STARS
+========================================================= */
+
+.stars {
+    position: fixed;
+    inset: 0;
+
+    z-index: -5;
+
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+
+    width: 2px;
+    height: 2px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    opacity: 0.3;
+
+    box-shadow:
+        0 0 7px white;
+
+    animation:
+        twinkle 3s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   APP CONTAINER
+========================================================= */
+
+.app {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+}
+
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.page {
+    width: 100%;
+    max-width: 1050px;
+
+    min-height: 650px;
+
+    display: none;
+
+    animation:
+        pageIn 0.6s ease;
+}
+
+.page.active {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =========================================================
+   OPENING PAGE
+========================================================= */
+
+#home {
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+
+.logo {
+    font-size: 65px;
+
+    margin-bottom: 20px;
+
+    animation:
+        float 3s ease-in-out infinite;
+}
+
+
+.badge {
+    display: inline-block;
+
+    padding: 8px 16px;
+
+    border-radius: 50px;
+
+    background:
+        rgba(255,255,255,0.05);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.12);
+
+    color: #c9b5ff;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 22px;
+}
+
+
+h1 {
+    font-size:
+        clamp(60px, 13vw, 135px);
+
+    line-height: 0.9;
+
+    font-weight: 900;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff8bdc,
+            #b99aff,
+            #73d9ff,
+            #ff8bdc
+        );
+
+    background-size: 300% auto;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+
+    animation:
+        gradient 6s linear infinite,
+        glow 3s ease-in-out infinite alternate;
+}
+
+
+.home-subtitle {
+    margin: 25px auto 35px;
+
+    max-width: 650px;
+
+    color: #c9c1d0;
+
+    line-height: 1.7;
+
+    font-size:
+        clamp(15px, 2vw, 19px);
+}
+
+
+.open-button {
+    border: none;
+
+    padding: 16px 32px;
+
+    border-radius: 50px;
+
+    color: white;
+
+    font-weight: bold;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff4db8,
+            #795cff
+        );
+
+    box-shadow:
+        0 10px 40px
+        rgba(168,85,247,0.35);
+
+    transition: 0.3s;
+}
+
+
+.open-button:hover {
+    transform:
+        translateY(-5px)
+        scale(1.05);
+
+    box-shadow:
+        0 18px 50px
+        rgba(168,85,247,0.5);
+}
+
+
+/* =========================================================
+   MENU
+========================================================= */
+
+#menu {
+    justify-content: center;
+}
+
+
+.menu-header {
+    text-align: center;
+
+    margin-bottom: 45px;
+}
+
+
+.menu-header h2 {
+    font-size:
+        clamp(32px, 6vw, 55px);
+
+    margin-bottom: 12px;
+}
+
+
+.menu-header p {
+    color: #a9a0b5;
+}
+
+
+/* =========================================================
+   CARDS
+========================================================= */
+
+.cards {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+
+.card {
+    min-height: 190px;
+
+    padding: 28px 22px;
+
+    border-radius: 25px;
+
+    background:
+        rgba(255,255,255,0.045);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.10);
+
+    backdrop-filter:
+        blur(15px);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.35s ease,
+        background 0.35s ease,
+        box-shadow 0.35s ease;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+}
+
+
+.card:hover {
+    transform:
+        translateY(-9px)
+        scale(1.02);
+
+    background:
+        rgba(255,255,255,0.075);
+
+    box-shadow:
+        0 20px 60px
+        rgba(0,0,0,0.3);
+}
+
+
+.card-icon {
+    font-size: 45px;
+
+    margin-bottom: 15px;
+}
+
+
+.card h3 {
+    font-size: 20px;
+
+    margin-bottom: 8px;
+}
+
+
+.card p {
+    color: #a9a0b5;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   CONTENT PAGES
+========================================================= */
+
+.content-page {
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+}
+
+
+.content-box {
+    width: 100%;
+
+    padding:
+        clamp(25px, 6vw, 55px);
+
+    border-radius: 30px;
+
+    background:
+        rgba(255,255,255,0.045);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.10);
+
+    backdrop-filter:
+        blur(15px);
+
+    box-shadow:
+        0 25px 80px
+        rgba(0,0,0,0.3);
+}
+
+
+.content-icon {
+    font-size: 65px;
+
+    margin-bottom: 15px;
+
+    animation:
+        float 3s ease-in-out infinite;
+}
+
+
+.content-box h2 {
+    font-size:
+        clamp(30px, 6vw, 52px);
+
+    margin-bottom: 25px;
+}
+
+
+.content-box p {
+    color: #d1c9d8;
+
+    font-size:
+        clamp(15px, 2vw, 19px);
+
+    line-height: 1.9;
+}
+
+
+.highlight {
+    color: #ff8cda;
+
+    font-weight: bold;
+}
+
+
+/* =========================================================
+   JEE GRID
+========================================================= */
+
+.jokes {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 15px;
+
+    margin-top: 30px;
+}
+
+
+.joke {
+    padding: 20px;
+
+    border-radius: 18px;
+
+    background:
+        rgba(255,255,255,0.04);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.08);
+}
+
+
+.joke h4 {
+    margin-bottom: 8px;
+
+    font-size: 17px;
+}
+
+
+.joke p {
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    color: #aaa1b5;
+}
+
+
+/* =========================================================
+   FRIENDS
+========================================================= */
+
+.friend-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 18px;
+
+    margin-top: 30px;
+}
+
+
+.friend {
+    padding: 25px 15px;
+
+    border-radius: 22px;
+
+    background:
+        rgba(255,255,255,0.04);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.09);
+}
+
+
+.avatar {
+    width: 70px;
+    height: 70px;
+
+    margin:
+        0 auto 15px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    font-size: 25px;
+
+    font-weight: bold;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff4db8,
+            #7455ff
+        );
+}
+
+
+.friend h3 {
+    margin-bottom: 8px;
+}
+
+
+.friend p {
+    color: #a9a0b5;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   MEMORY PLACEHOLDER
+========================================================= */
+
+.memory-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 15px;
+
+    margin-top: 30px;
+}
+
+
+.memory {
+    height: 180px;
+
+    border-radius: 20px;
+
+    border:
+        1px dashed
+        rgba(255,255,255,0.18);
+
+    background:
+        rgba(255,255,255,0.025);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-direction: column;
+
+    color: #8e8796;
+}
+
+
+.memory span {
+    font-size: 35px;
+
+    margin-bottom: 10px;
+}
+
+
+/* =========================================================
+   BACK BUTTON
+========================================================= */
+
+.back-button {
+    margin-top: 35px;
+
+    padding: 12px 25px;
+
+    border-radius: 50px;
+
+    border:
+        1px solid
+        rgba(255,255,255,0.12);
+
+    background:
+        rgba(255,255,255,0.05);
+
+    color: #c9c1d0;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.back-button:hover {
+    background:
+        rgba(255,255,255,0.1);
+
+    color: white;
+}
+
+
+/* =========================================================
+   FINAL SURPRISE
+========================================================= */
+
+.final-cake {
+    font-size: 100px;
+
+    animation:
+        cakeFloat 2.5s ease-in-out infinite;
+}
+
+
+.final-title {
+    margin-top: 15px;
+
+    font-size:
+        clamp(35px, 7vw, 70px);
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff7bd5,
+            #a78bfa,
+            #67e8f9
+        );
+
+    -webkit-background-clip: text;
+
+    color: transparent;
+}
+
+
+.wish {
+    margin-top: 20px;
+
+    color: #c9c1d0;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   CONFETTI
+========================================================= */
+
+.confetti {
+    position: fixed;
+
+    top: -20px;
+
+    width: 9px;
+    height: 14px;
+
+    z-index: 100;
+
+    pointer-events: none;
+
+    animation:
+        fall linear forwards;
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes backgroundMove {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+@keyframes glowOne {
+
+    0%, 100% {
+        transform:
+            translate(0,0)
+            scale(1);
+    }
+
+    50% {
+        transform:
+            translate(180px,80px)
+            scale(1.25);
+    }
+}
+
+
+@keyframes glowTwo {
+
+    0%, 100% {
+        transform:
+            translate(0,0)
+            scale(1);
+    }
+
+    50% {
+        transform:
+            translate(-150px,-100px)
+            scale(1.2);
+    }
+}
+
+
+@keyframes twinkle {
+
+    0%,100% {
+        opacity: 0.15;
+
+        transform:
+            scale(0.7);
+    }
+
+    50% {
+        opacity: 0.8;
+
+        transform:
+            scale(1.4);
+    }
+}
+
+
+@keyframes gradient {
+
+    to {
+        background-position:
+            300% center;
+    }
+}
+
+
+@keyframes glow {
+
+    from {
+        filter:
+            drop-shadow(
+                0 0 5px
+                rgba(255,100,220,0.1)
+            );
+    }
+
+    to {
+        filter:
+            drop-shadow(
+                0 0 30px
+                rgba(180,100,255,0.45)
+            );
+    }
+}
+
+
+@keyframes float {
+
+    0%,100% {
+        transform:
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateY(-10px);
+    }
+}
+
+
+@keyframes cakeFloat {
+
+    0%,100% {
+        transform:
+            translateY(0)
+            rotate(-2deg);
+    }
+
+    50% {
+        transform:
+            translateY(-15px)
+            rotate(2deg);
+    }
+}
+
+
+@keyframes pageIn {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(25px)
+            scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+@keyframes fall {
+
+    to {
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .app {
+        padding: 18px;
+    }
+
+    .page {
+        min-height: 600px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .card {
+        min-height: 165px;
+
+        padding:
+            22px 12px;
+    }
+
+    .card-icon {
+        font-size: 38px;
+    }
+
+    .card h3 {
+        font-size: 17px;
+    }
+
+    .card p {
+        font-size: 12px;
+    }
+
+    .friend-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .jokes {
+        grid-template-columns: 1fr;
+    }
+
+    .memory-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .content-box {
+        border-radius: 22px;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+========================================================= */
+
+@media (max-width: 400px) {
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        min-height: 135px;
+    }
+}
+
+
+/* =========================================================
+   LANDSCAPE PHONE
+========================================================= */
+
+@media (max-height: 500px)
+and (orientation: landscape) {
+
+    .page {
+        min-height: 600px;
+    }
+
+    .app {
+        padding-top: 30px;
+        padding-bottom: 30px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ========================================================
+     BACKGROUND
+======================================================== -->
+
+<div class="background"></div>
+
+<div class="stars" id="stars"></div>
+
+
+<div class="app">
+
+
+<!-- ========================================================
+     HOME
+======================================================== -->
+
+<section class="page active" id="home">
+
+    <div class="logo">
+        🎂
+    </div>
+
+    <div class="badge">
+        JEE DROPPER EDITION • 2026
+    </div>
+
+    <h1>
+        SAHIL
+    </h1>
+
+    <p class="home-subtitle">
+
+        One birthday.
+
+        <br>
+
+        Four JEE warriors.
+
+        <br>
+
+        And absolutely no studying today. 💀
+
+    </p>
+
+    <button
+        class="open-button"
+        onclick="showPage('menu')">
+
+        🎁 Open Your Birthday
+
+    </button>
+
+</section>
+
+
+
+<!-- ========================================================
+     MENU
+======================================================== -->
+
+<section class="page" id="menu">
+
+    <div class="menu-header">
+
+        <h2>
+            Hey Sahil 👋
+        </h2>
+
+        <p>
+            Pick a card. We've got something for you.
+        </p>
+
+    </div>
+
+
+    <div class="cards">
+
+
+        <!-- MESSAGE -->
+
+        <div
+            class="card"
+            onclick="showPage('message')">
+
+            <div class="card-icon">
+                💌
+            </div>
+
+            <h3>
+                A Message
+            </h3>
+
+            <p>
+                Something from the three idiots.
+            </p>
+
+        </div>
+
+
+
+        <!-- JEE -->
+
+        <div
+            class="card"
+            onclick="showPage('jee')">
+
+            <div class="card-icon">
+                📚
+            </div>
+
+            <h3>
+                JEE Life
+            </h3>
+
+            <p>
+                The dropper chronicles 💀
+            </p>
+
+        </div>
+
+
+
+        <!-- FRIENDS -->
+
+        <div
+            class="card"
+            onclick="showPage('friends')">
+
+            <div class="card-icon">
+                👥
+            </div>
+
+            <h3>
+                The Squad
+            </h3>
+
+            <p>
+                Meet your fellow sufferers.
+            </p>
+
+        </div>
+
+
+
+        <!-- MEMORIES -->
+
+        <div
+            class="card"
+            onclick="showPage('memories')">
+
+            <div class="card-icon">
+                📸
+            </div>
+
+            <h3>
+                Memories
+            </h3>
+
+            <p>
+                The best moments are still ahead.
+            </p>
+
+        </div>
+
+
+
+        <!-- SURPRISE -->
+
+        <div
+            class="card"
+            onclick="showPage('surprise')">
+
+            <div class="card-icon">
+                🎁
+            </div>
+
+            <h3>
+                Final Surprise
+            </h3>
+
+            <p>
+                Don't open this too early...
+            </p>
+
+        </div>
+
+
+
+        <!-- WISH -->
+
+        <div
+            class="card"
+            onclick="makeWish()">
+
+            <div class="card-icon">
+                ✨
+            </div>
+
+            <h3>
+                Make A Wish
+            </h3>
+
+            <p>
+                You know what to wish for. 👀
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ========================================================
+     MESSAGE
+======================================================== -->
+
+<section class="page content-page" id="message">
+
+    <div class="content-box">
+
+        <div class="content-icon">
+            💌
+        </div>
+
+        <h2>
+            A Message For You
+        </h2>
+
+        <p>
+
+            Dear
+            <span class="highlight">
+                Sahil
+            </span>,
+
+            <br><br>
+
+            Happy Birthday, bro! 🥳
+
+            <br><br>
+
+            We've spent enough time together
+            to know that life is never boring
+            when we're around each other.
+
+            <br><br>
+
+            JEE preparation has given us
+            enough stress for a lifetime,
+            but at least we've got each other
+            to laugh about it.
+
+            😂
+
+            <br><br>
+
+            Today, forget about
+            <span class="highlight">
+                syllabus, backlog,
+                mock tests and percentile.
+            </span>
+
+            It's your day.
+
+            ❤️
+
+            <br><br>
+
+            We hope this year brings you
+            happiness, success, amazing memories,
+            and obviously...
+
+            <br><br>
+
+            <span class="highlight">
+                a crazy good JEE result.
+            </span>
+
+            🔥
+
+            <br><br>
+
+            Keep going, bro.
+
+            <br>
+
+            We've got your back.
+
+            <br><br>
+
+            Happy Birthday! 🎂
+
+            <br><br>
+
+            <span class="highlight">
+                Divyansh • Maddy • Venom
+            </span>
+
+        </p>
+
+
+        <button
+            class="back-button"
+            onclick="showPage('menu')">
+
+            ← Back
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- ========================================================
+     JEE PAGE
+======================================================== -->
+
+<section class="page content-page" id="jee">
+
+    <div class="content-box">
+
+        <div class="content-icon">
+            📚
+        </div>
+
+        <h2>
+            The JEE Dropper Arc 💀
+        </h2>
+
+        <p>
+
+            Four warriors entered the drop year.
+
+            <br>
+
+            The syllabus was infinite.
+
+            <br>
+
+            The motivation was questionable.
+
+            <br>
+
+            But somehow...
+
+            <span class="highlight">
+                we're still alive.
+            </span>
+
+        </p>
+
+
+        <div class="jokes">
+
+
+            <div class="joke">
+
+                <h4>
+                    📖 One More Lecture
+                </h4>
+
+                <p>
+                    "Bas ye lecture dekh leta hoon."
+                    <br>
+                    4 hours later...
+                </p>
+
+            </div>
+
+
+            <div class="joke">
+
+                <h4>
+                    🧮 The Question
+                </h4>
+
+                <p>
+                    Question: Easy.
+                    <br>
+                    Solution: NASA level.
+                </p>
+
+            </div>
+
+
+            <div class="joke">
+
+                <h4>
+                    ☕ Study Fuel
+                </h4>
+
+                <p>
+                    Sleep is temporary.
+                    <br>
+                    Chai is permanent.
+                </p>
+
+            </div>
+
+
+            <div class="joke">
+
+                <h4>
+                    📊 Mock Test
+                </h4>
+
+                <p>
+                    Before: "Easy paper hai."
+                    <br>
+                    After: "Paper hi galat tha."
+                </p>
+
+            </div>
+
+
+            <div class="joke">
+
+                <h4>
+                    🧠 Brain.exe
+                </h4>
+
+                <p>
+                    Works perfectly until
+                    someone asks a basic question.
+                </p>
+
+            </div>
+
+
+            <div class="joke">
+
+                <h4>
+                    🏆 Final Goal
+                </h4>
+
+                <p>
+                    Good percentile.
+                    Good college.
+                    No more drop year.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="back-button"
+            onclick="showPage('menu')">
+
+            ← Back
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- ========================================================
+     FRIENDS PAGE
+======================================================== -->
+
+<section class="page content-page" id="friends">
+
+    <div class="content-box">
+
+        <div class="content-icon">
+            👥
+        </div>
+
+        <h2>
+            The Squad ❤️
+        </h2>
+
+        <p>
+            Three idiots wishing another idiot
+            a very happy birthday.
+        </p>
+
+
+        <div class="friend-grid">
+
+
+            <div class="friend">
+
+                <div class="avatar">
+                    D
+                </div>
+
+                <h3>
+                    Divyansh
+                </h3>
+
+                <p>
+                    Fellow JEE warrior
+                    and procrastination expert.
+                </p>
+
+            </div>
+
+
+            <div class="friend">
+
+                <div class="avatar">
+                    M
+                </div>
+
+                <h3>
+                    Maddy
+                </h3>
+
+                <p>
+                    Here for the chaos,
+                    preparation and memories.
+                </p>
+
+            </div>
+
+
+            <div class="friend">
+
+                <div class="avatar">
+                    V
+                </div>
+
+                <h3>
+                    Venom
+                </h3>
+
+                <p>
+                    Your fellow sufferer
+                    through the JEE madness.
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+        <button
+            class="back-button"
+            onclick="showPage('menu')">
+
+            ← Back
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- ========================================================
+     MEMORIES
+======================================================== -->
+
+<section class="page content-page" id="memories">
+
+    <div class="content-box">
+
+        <div class="content-icon">
+            📸
+        </div>
+
+        <h2>
+            Our Memories
+        </h2>
+
+        <p>
+            This section is waiting for
+            the legendary photos. 👀
+        </p>
+
+
+        <div class="memory-grid">
+
+
+            <div class="memory">
+
+                <span>
+                    📷
+                </span>
+
+                Memory #1
+
+            </div>
+
+
+            <div class="memory">
+
+                <span>
+                    📷
+                </span>
+
+                Memory #2
+
+            </div>
+
+
+            <div class="memory">
+
+                <span>
+                    📷
+                </span>
+
+                Memory #3
+
+            </div>
+
+
+            <div class="memory">
+
+                <span>
+                    📷
+                </span>
+
+                Memory #4
+
+            </div>
+
+
+        </div>
+
+
+        <button
+            class="back-button"
+            onclick="showPage('menu')">
+
+            ← Back
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- ========================================================
+     SURPRISE
+======================================================== -->
+
+<section class="page content-page" id="surprise">
+
+    <div class="content-box">
+
+        <div class="final-cake">
+            🎂
+        </div>
+
+
+        <h2 class="final-title">
+            HAPPY BIRTHDAY SAHIL!
+        </h2>
+
+
+        <p class="wish">
+
+            Forget JEE for today.
+
+            <br><br>
+
+            Eat something good.
+
+            <br>
+
+            Laugh a lot.
+
+            <br>
+
+            Make some memories.
+
+            <br>
+
+            And remember...
+
+            <br><br>
+
+            <span class="highlight">
+                Your three idiots are always with you. ❤️
+            </span>
+
+            <br><br>
+
+            May this year be your best one yet.
+
+            <br><br>
+
+            And may your percentile be
+            higher than your screen time. 💀
+
+        </p>
+
+
+        <br>
+
+
+        <button
+            class="open-button"
+            onclick="celebrate()">
+
+            🎉 CELEBRATE!
+
+        </button>
+
+
+        <br>
+
+
+        <button
+            class="back-button"
+            onclick="showPage('menu')">
+
+            ← Back
+
+        </button>
+
+    </div>
+
+</section>
+
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   CREATE STARS
+========================================================= */
+
+const stars =
+    document.getElementById("stars");
+
+
+for (let i = 0; i < 120; i++) {
+
+    const star =
+        document.createElement("div");
+
+    star.className = "star";
+
+    star.style.left =
+        Math.random() * 100 + "%";
+
+    star.style.top =
+        Math.random() * 100 + "%";
+
+    star.style.animationDelay =
+        Math.random() * 3 + "s";
+
+    star.style.animationDuration =
+        (2 + Math.random() * 3) + "s";
+
+    stars.appendChild(star);
+}
+
+
+/* =========================================================
+   PAGE NAVIGATION
+========================================================= */
+
+function showPage(pageId) {
+
+    const pages =
+        document.querySelectorAll(".page");
+
+    pages.forEach(page => {
+
+        page.classList.remove("active");
+
+    });
+
+
+    const selected =
+        document.getElementById(pageId);
+
+
+    selected.classList.add("active");
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =========================================================
+   WISH
+========================================================= */
+
+function makeWish() {
+
+    celebrate();
+
+}
+
+
+/* =========================================================
+   CELEBRATION
+========================================================= */
+
+function celebrate() {
+
+    for (let i = 0; i < 150; i++) {
+
+        const piece =
+            document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.style.left =
+            Math.random() * 100 + "vw";
+
+        piece.style.background =
+            `hsl(
+                ${Math.random() * 360},
+                100%,
+                70%
+            )`;
+
+        piece.style.animationDuration =
+            (2 + Math.random() * 4) + "s";
+
+        piece.style.animationDelay =
+            Math.random() * 0.8 + "s";
+
+        piece.style.transform =
+            `rotate(
+                ${Math.random() * 360}deg
+            )`;
+
+        document.body.appendChild(piece);
+
+
+        setTimeout(() => {
+
+            piece.remove();
+
+        }, 6000);
+
+    }
+
+}
+
+
+/* =========================================================
+   KEYBOARD SHORTCUT
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Escape") {
+
+            showPage("menu");
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
+```
